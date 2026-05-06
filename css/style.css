@@ -1,0 +1,139 @@
+/* =====================
+ANSWER BLOCK
+===================== */
+
+.answer-block{
+  background:#111;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  overflow-wrap:break-word;
+}
+
+.final-answer{
+  color:#00ff88;
+  font-size:18px;
+  font-weight:bold;
+  line-height:1.5;
+}
+
+/* =====================
+STEPS BLOCK
+===================== */
+
+.steps-block{
+  background:#1a1a1a;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:8px;
+  overflow-wrap:break-word;
+}
+
+/* =====================
+RESULT CARD UI
+===================== */
+
+.result-card{
+  background:#1e1e2f;
+  border:1px solid #333;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:12px;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+  transition:0.25s ease;
+}
+
+.result-card:hover{
+  transform:translateY(-2px);
+}
+
+/* =====================
+TITLE
+===================== */
+
+.result-title{
+  font-size:16px;
+  margin-bottom:8px;
+  color:#00d4ff;
+  font-weight:bold;
+  word-break:break-word;
+}
+
+/* =====================
+ANSWER
+===================== */
+
+.result-answer{
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:10px;
+  color:#00ff9d;
+  line-height:1.5;
+  word-break:break-word;
+}
+
+/* =====================
+BUTTON
+===================== */
+
+.toggle-steps-btn{
+  padding:8px 14px;
+  background:#00d4ff;
+  color:#000;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin-bottom:10px;
+  font-weight:bold;
+  transition:0.25s;
+}
+
+.toggle-steps-btn:hover{
+  background:#00aacc;
+}
+
+/* =====================
+STEPS
+===================== */
+
+.result-steps{
+  background:#111;
+  padding:12px;
+  border-radius:8px;
+  font-size:14px;
+  line-height:1.7;
+  color:#f1f1f1;
+}
+
+.result-steps p{
+  margin:0 0 8px;
+}
+
+.result-steps p:last-child{
+  margin-bottom:0;
+}
+
+/* =====================
+MOBILE
+===================== */
+
+@media(max-width:768px){
+
+  .result-card{
+    padding:12px;
+  }
+
+  .result-title{
+    font-size:15px;
+  }
+
+  .result-answer{
+    font-size:16px;
+  }
+
+  .toggle-steps-btn{
+    width:100%;
+  }
+
+}

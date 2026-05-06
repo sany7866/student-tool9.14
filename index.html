@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- =====================
+SEO / META
+===================== -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="google-site-verification" content="google02a58aced3c5ea93.html">
+
+<meta name="description" content="Student Helper Tool - Free smart math solver, percentage calculator, algebra, calculus, statistics, vectors, trigonometry and more.">
+<meta name="keywords" content="math solver, student helper tool, percentage calculator, algebra solver, calculus solver">
+<meta name="author" content="Student Helper Tool">
+
+<title>Student Helper Tool | Smart Math Solver</title>
+
+<!-- =====================
+FAVICON
+===================== -->
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<!-- =====================
+CSS FILE
+===================== -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* =====================
+BASE
+===================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#f8fafc;
+  color:#111827;
+}
+
+/* =====================
+HEADER
+===================== */
+header{
+  background:#004aad;
+  color:white;
+  padding:14px 20px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.nav-left,
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+header a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+}
+
+header a:hover{
+  opacity:0.85;
+}
+
+/* =====================
+LIMIT UI
+===================== */
+#limitMsg{
+  display:none;
+  background:#fee2e2;
+  color:#991b1b;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  border-bottom:1px solid #fecaca;
+}
+
+.counter-box{
+  background:#eef2ff;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  border-bottom:1px solid #dbeafe;
+}
+
+#cooldownTimer{
+  color:#dc2626;
+  margin-left:10px;
+}
+
+/* =====================
+MAIN
+===================== */
+.main{
+  display:flex;
+  min-height:calc(100vh - 180px);
+}
+
+/* =====================
+SIDEBAR
+===================== */
+.sidebar{
+  width:240px;
+  background:#f1f5f9;
+  border-right:1px solid #e5e7eb;
+  padding:20px;
+}
+
+.sidebar h4{
+  margin:16px 0 10px;
+  color:#1e3a8a;
+}
+
+.sidebar button{
+  width:100%;
+  border:none;
+  background:#16a34a;
+  color:white;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.25s;
+  text-align:left;
+}
+
+.sidebar button:hover{
+  background:#15803d;
+  transform:translateY(-1px);
+}
+
+/* =====================
+CONTENT
+===================== */
+.content{
+  flex:1;
+  padding:24px;
+}
+
+.hero-box{
+  background:white;
+  padding:24px;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.06);
+  margin-bottom:20px;
+}
+
+.hero-box h1{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.hero-box p{
+  color:#4b5563;
+}
+
+#tool-area{
+  background:white;
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.05);
+  min-height:220px;
+}
+
+/* =====================
+COMMENT SECTION
+===================== */
+#comment-section{
+  max-width:1100px;
+  margin:30px auto;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.05);
+}
+
+#comment-section h3{
+  margin-bottom:15px;
+}
+
+#comment-section input,
+#comment-section textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  margin-bottom:12px;
+  font-size:15px;
+}
+
+#comment-section button{
+  border:none;
+  background:#2563eb;
+  color:white;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#comment-section button:hover{
+  background:#1d4ed8;
+}
+
+/* =====================
+FOOTER
+===================== */
+footer{
+  background:#1e3a8a;
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:30px;
+}
+
+footer a{
+  color:white;
+  text-decoration:none;
+  margin:0 6px;
+}
+
+footer a:hover{
+  text-decoration:underline;
+}
+
+/* =====================
+MOBILE
+===================== */
+@media(max-width:900px){
+
+  .main{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    border-right:none;
+    border-bottom:1px solid #e5e7eb;
+  }
+
+  .hero-box h1{
+    font-size:24px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================
+HEADER
+===================== -->
+<header>
+
+  <div class="nav-left">
+    <img src="images/logo.png" alt="Student Helper Tool Logo" class="logo">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="contact.html">Support</a>
+  </div>
+
+</header>
+
+<!-- =====================
+LIMIT UI
+===================== -->
+<div id="limitMsg"></div>
+
+<div class="counter-box">
+  <span id="usageCounter">0/5</span>
+  <span id="cooldownTimer"></span>
+</div>
+
+<!-- =====================
+MAIN
+===================== -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+  <h4>Free Tool</h4>
+  <button onclick="loadPercentageTool()">📊 Percentage</button>
+
+  <h4>Basic Tools</h4>
+  <button onclick="loadAlgebraTool()">📘 Algebra</button>
+  <button onclick="loadArithmeticTool()">➕ Arithmetic</button>
+  <button onclick="loadGeometryTool()">📐 Geometry</button>
+
+  <h4>Advanced Tools</h4>
+<button onclick="loadTrigonometryTool()">📏 Trigonometry</button>
+<button onclick="loadCalculusTool()">📈 Calculus</button>
+<button onclick="loadStatisticsTool()">📊 Statistics</button>
+<button onclick="loadVectorsTool()">➡️ Vectors</button>
+<button onclick="loadMatricesTool()">🔲 Matrices</button>
+<button onclick="loadGroupedTool()">📦 Grouped Data</button>
+
+  <h4>Smart AI</h4>
+  <button onclick="loadSmartSolver()">🧠 Smart Math Solver</button>
+
+</aside>
+  <!-- CONTENT -->
+  <section class="content">
+
+    <div class="hero-box">
+      <h1>Student Helper Tool</h1>
+      <p>Learn, Solve, Practice — All in One Place.</p>
+    </div>
+
+    <div id="tool-area">
+      <p>Select a tool from sidebar to begin.</p>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- =====================
+COMMENT SECTION
+===================== -->
+<section id="comment-section">
+
+  <h3>💬 Community Help (Ask Your Problem)</h3>
+
+  <input
+    type="text"
+    id="commentName"
+    placeholder="Your Name"
+  >
+
+  <textarea
+    id="commentText"
+    placeholder="Write your math problem..."
+    rows="5"
+  ></textarea>
+
+  <button onclick="addComment()">Post Comment</button>
+
+  <div id="commentsList"></div>
+
+</section>
+
+<!-- =====================
+FOOTER
+===================== -->
+<footer>
+
+  <div style="margin-bottom:10px;">
+    <a href="disclaimer.html">Disclaimer</a> |
+    <a href="privacy.html">Privacy</a> |
+    <a href="terms.html">Terms</a>
+  </div>
+
+  <div style="opacity:0.9; font-size:14px;">
+    © 2026 Student Helper Tool | All Rights Reserved
+  </div>
+
+</footer>
+
+
+<!-- =====================
+JS FILES
+===================== -->
+
+<script src="./js/ui.js"></script>
+<script src="./js/history.js"></script>
+<script src="./js/limit.js"></script>
+<script src="./js/parser.js"></script>
+
+<script src="./js/algebra/simplifierEngine.js"></script>
+
+<script src="./js/math/basic/percentage.js"></script>
+<script src="./js/math/basic/general.js"></script>
+<script src="./js/math/basic/math.js"></script>
+
+<script src="./js/algebra/linear.js"></script>
+<script src="./js/algebra/quadratic.js"></script>
+
+<script src="./js/trigonometry/trig.js"></script>
+
+<script src="./js/calculus/derivative.js"></script>
+<script src="./js/calculus/integral.js"></script>
+
+<script src="./js/future/statistics.js"></script>
+<script src="./js/future/vectors.js"></script>
+<script src="./js/future/matrices.js"></script>
+<script src="./js/future/grouped.js"></script>
+
+<!-- MAIN ALWAYS LAST -->
+<script src="./js/main.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
